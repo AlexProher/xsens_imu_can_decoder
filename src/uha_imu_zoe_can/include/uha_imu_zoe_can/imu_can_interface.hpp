@@ -13,6 +13,8 @@
 #include "diagnostic_msgs/msg/diagnostic_status.hpp"
 #include "diagnostic_msgs/msg/key_value.hpp"
 #include "std_msgs/msg/header.hpp"
+#include "std_msgs/msg/int8.hpp"
+#include "std_msgs/msg/int16.hpp"
 #include "sensor_msgs/msg/imu.hpp"
 #include "can_msgs/msg/frame.hpp"
 
@@ -81,6 +83,10 @@ private:
     rclcpp::Publisher<geometry_msgs::msg::Vector3>::SharedPtr pub_lin_acc_;
     rclcpp::Publisher<geometry_msgs::msg::Vector3>::SharedPtr pub_ang_vel_;
     rclcpp::Publisher<geometry_msgs::msg::Quaternion>::SharedPtr pub_quaternion_;
+    rclcpp::Publisher<std_msgs::msg::Int8>::SharedPtr pub_error_;
+    rclcpp::Publisher<std_msgs::msg::Int8>::SharedPtr pub_warn_;
+    rclcpp::Publisher<std_msgs::msg::Header>::SharedPtr pub_simpletime_;
+    rclcpp::Publisher<std_msgs::msg::Int16>::SharedPtr pub_groupcounter_;
 
 
     // Subscribers

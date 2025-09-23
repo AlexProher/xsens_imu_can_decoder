@@ -19,7 +19,7 @@ find_package(diagnostic_msgs REQUIRED)
 add_executable(imu_can_interface 
   src/imu_can_interface.cpp
   src/ros_handler.cpp
-  src/can_encoder.cpp
+  src/can_decoder.cpp
   src/xsens.c
 )
 

@@ -41,6 +41,61 @@ void ImuCanInterface::can_rx_callback(const can_msgs::msg::Frame::SharedPtr canM
     switch(canMsg->id){
         // ----------------------------- Start Switch CAN ID Case ----------------------------------------------- 
         
+        // ---------------------------------  CAN ID 0x01u - ERROR ---------------------------------
+        case XSENS_ERROR_FRAME_ID: {
+            xsens_error_t canMsgError;
+            // Message decoding
+            error = xsens_error_unpack(&canMsgError, canData, (size_t)canMsg->dlc);
+            // If the decoding is done correctly, the ROS message is completed and published
+            if(error >= 0){
+                std_msgs::msg::Int8 error_msg;
+                error_msg.data = canMsgError.dummy; 
+                pub_error_->publish(error_msg);
+            }
+            break;
+        }
+        // ---------------------------------  CAN ID 0x02u - WARNING ---------------------------------
+        case XSENS_WARNING_FRAME_ID: {
+            xsens_warning_t canMsgWarn;
+            // Message decoding
+            error = xsens_warning_unpack(&canMsgWarn, canData, (size_t)canMsg->dlc);
+            // If the decoding is done correctly, the ROS message is completed and published
+            if(error >= 0){
+                std_msgs::msg::Int8 warn_msg;
+                warn_msg.data = canMsgWarn.warning_code;
+                pub_warn_->publish(warn_msg);
+            }
+            break;
+        }
+        // ---------------------------------  CAN ID 0x05u - SIMPLETIME ---------------------------------
+        case XSENS_SAMPLE_TIME_FRAME_ID: {
+            xsens_sample_time_t canMsgTime;
+            // Message decoding
+            error = xsens_sample_time_unpack(&canMsgTime, canData, (size_t)canMsg->dlc);
+            // If the decoding is done correctly, the ROS message is completed and published
+            if(error >= 0){
+                std_msgs::msg::Header simpletime_msg;
+                simpletime_msg.seq = canMsgTime.timestamp
+                simpletime_msg.stamp.secs = xsens_sample_time_timestamp_decode(canMsgTime.timestamp);
+                simpletime_msg.stamp.nsecs = simpletime_msg.stamp.secs*1e9; //TODO probably wrong
+                simpletime_msg.frame_id = "imu";
+                pub_simpletime_->publish(simpletime_msg);
+            }
+            break;
+        }
+        // ---------------------------------  CAN ID 0x06u - GROUPCOUNTER ---------------------------------
+        case XSENS_GROUP_COUNTER_FRAME_ID: {
+            xsens_group_counter_t canMsgGroupCounter;
+            // Message decoding
+            error = xsens_group_counter_unpack(&canMsgGroupCounter, canData, (size_t)canMsg->dlc);
+            // If the decoding is done correctly, the ROS message is completed and published
+            if(error >= 0){
+                std_msgs::msg::Int16 groupcounter_msg;
+                groupcounter_msg.data = canMsgGroupCounter.counter;
+                pub_groupcounter_->publish(groupcounter_msg);
+            }
+            break;
+        }
         // ---------------------------------  CAN ID 0x34u - ACCELERATION ---------------------------------
         case XSENS_ACCELERATION_FRAME_ID: {
             xsens_acceleration_t canMsgAccel;

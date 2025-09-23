@@ -87,6 +87,10 @@ void ImuCanInterface::init_publishers()
     pub_lin_acc_ = this->create_publisher<geometry_msgs::msg::Vector3>("/imu/lin_acceleration", 100);
     pub_ang_vel_ = this->create_publisher<geometry_msgs::msg::Vector3>("/imu/ang_velocity", 100);
     pub_quaternion_ = this->create_publisher<geometry_msgs::msg::Quaternion>("/imu/orientation", 100);
+    pub_error_ = this->create_publisher<std_msgs::msg::Int8>("/imu/error", 100);
+    pub_warn_ = this->create_publisher<std_msgs::msg::Int8>("/imu/warning", 100);
+    pub_simpletime_ = this->create_publisher<std_msgs::msg::Header>("/imu/simpletime", 100);
+    pub_warn_ = this->create_publisher<std_msgs::msg::Int16>("/imu/groupcounter", 100);
 
   }
 }
