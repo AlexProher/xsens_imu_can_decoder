@@ -19,6 +19,7 @@ void ImuNode::post_init()
   
   this->init_publishers();
   this->init_subscribers();
+  this->init_timers();
   
 }
 
@@ -32,6 +33,11 @@ void ImuNode::init_subscribers()
     sub_lin_acc_ = this->create_subscription<geometry_msgs::msg::Vector3>("/imu/lin_acceleration", rclcpp::SensorDataQoS(), std::bind(&ImuNode::lin_acc_callback, this, std::placeholders::_1));
     sub_ang_vel_ = this->create_subscription<geometry_msgs::msg::Vector3>("/imu/ang_velocity", rclcpp::SensorDataQoS(), std::bind(&ImuNode::ang_vel_callback, this, std::placeholders::_1));
     
+}
+
+void ImuNode::init_timers()
+{
+    timer_ = this->create_wall_timer(100ms, std::bind(&ImuNode::timer_callback, this));
 }
 
 int main(int argc, char **argv)

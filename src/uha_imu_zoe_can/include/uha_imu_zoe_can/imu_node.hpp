@@ -31,15 +31,18 @@ private:
 
     ImuNode();
     SharedPtr self_;
-    std_msgs::msg::Header ImuHeader_;
+
+    sensor_msgs::msg::Imu imu_msg_;
 
     void post_init();
 
     void init_publishers();
     void init_subscribers();
+    void init_timers();
 
     void lin_acc_callback(const geometry_msgs::msg::Vector3::SharedPtr lin_acc_msg);
     void ang_vel_callback(const geometry_msgs::msg::Vector3::SharedPtr ang_vel_msg);
+    void timer_callback();
 
     // Publisher
     rclcpp::Publisher<sensor_msgs::msg::Imu>::SharedPtr pub_imu_;
@@ -47,6 +50,9 @@ private:
     // Subsribers
     rclcpp::Subscription<geometry_msgs::msg::Vector3>::SharedPtr sub_lin_acc_;
     rclcpp::Subscription<geometry_msgs::msg::Vector3>::SharedPtr sub_ang_vel_;
+
+    // Timer
+    rclcpp::TimerBase::SharedPtr timer_;
 
     rclcpp::Time node_start_time_;
     rclcpp::Time init_time_;
