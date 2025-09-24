@@ -22,6 +22,12 @@ def generate_launch_description():
                         "encode": False,
                     }
                 ],
+            ),
+
+            Node(
+                package="uha_imu_zoe_can",
+                executable="imu_node",
+                name="imu_node"
             )
         ]
     )
