@@ -67,22 +67,22 @@ void ImuCanInterface::can_rx_callback(const can_msgs::msg::Frame::SharedPtr canM
             }
             break;
         }
-        // ---------------------------------  CAN ID 0x05u - SIMPLETIME ---------------------------------
-        case XSENS_SAMPLE_TIME_FRAME_ID: {
-            xsens_sample_time_t canMsgTime;
-            // Message decoding
-            error = xsens_sample_time_unpack(&canMsgTime, canData, (size_t)canMsg->dlc);
-            // If the decoding is done correctly, the ROS message is completed and published
-            if(error >= 0){
-                std_msgs::msg::Header simpletime_msg;
-                simpletime_msg.seq = canMsgTime.timestamp
-                simpletime_msg.stamp.secs = xsens_sample_time_timestamp_decode(canMsgTime.timestamp);
-                simpletime_msg.stamp.nsecs = simpletime_msg.stamp.secs*1e9; //TODO probably wrong
-                simpletime_msg.frame_id = "imu";
-                pub_simpletime_->publish(simpletime_msg);
-            }
-            break;
-        }
+        // // ---------------------------------  CAN ID 0x05u - SIMPLETIME ---------------------------------
+        // case XSENS_SAMPLE_TIME_FRAME_ID: {
+        //     xsens_sample_time_t canMsgTime;
+        //     // Message decoding
+        //     error = xsens_sample_time_unpack(&canMsgTime, canData, (size_t)canMsg->dlc);
+        //     // If the decoding is done correctly, the ROS message is completed and published
+        //     if(error >= 0){
+        //         std_msgs::msg::Header simpletime_msg;
+        //         simpletime_msg.seq = canMsgTime.timestamp
+        //         simpletime_msg.stamp.secs = xsens_sample_time_timestamp_decode(canMsgTime.timestamp);
+        //         simpletime_msg.stamp.nsecs = simpletime_msg.stamp.secs*1e9; //TODO probably wrong
+        //         simpletime_msg.frame_id = "imu";
+        //         pub_simpletime_->publish(simpletime_msg);
+        //     }
+        //     break;
+        // }
         // ---------------------------------  CAN ID 0x06u - GROUPCOUNTER ---------------------------------
         case XSENS_GROUP_COUNTER_FRAME_ID: {
             xsens_group_counter_t canMsgGroupCounter;
