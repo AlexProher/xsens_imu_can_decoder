@@ -9,7 +9,6 @@ ImuNode::ImuNode() : Node("imu")
 {
 
   node_start_time_ = this->now();
-  init_time_ = this->now();
 
 }
 

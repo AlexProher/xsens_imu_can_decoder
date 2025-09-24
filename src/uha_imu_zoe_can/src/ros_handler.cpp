@@ -90,7 +90,7 @@ void ImuCanInterface::init_publishers()
     pub_error_ = this->create_publisher<std_msgs::msg::Int8>("/imu/error", 100);
     pub_warn_ = this->create_publisher<std_msgs::msg::Int8>("/imu/warning", 100);
     pub_simpletime_ = this->create_publisher<std_msgs::msg::Header>("/imu/simpletime", 100);
-    pub_warn_ = this->create_publisher<std_msgs::msg::Int16>("/imu/groupcounter", 100);
+    pub_groupcounter_ = this->create_publisher<std_msgs::msg::Int16>("/imu/groupcounter", 100);
 
   }
 }

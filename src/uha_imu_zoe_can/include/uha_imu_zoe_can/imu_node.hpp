@@ -13,8 +13,6 @@
 #include "sensor_msgs/msg/imu.hpp"
 #include "geometry_msgs/msg/vector3.hpp"
 
-using namespace std::chrono_literals;
-
 
 class ImuNode : public rclcpp::Node, public std::enable_shared_from_this<ImuNode>
 {
@@ -35,6 +33,8 @@ private:
     SharedPtr self_;
     std_msgs::msg::Header ImuHeader_;
 
+    void post_init();
+
     void init_publishers();
     void init_subscribers();
 
@@ -42,9 +42,12 @@ private:
     void ang_vel_callback(const geometry_msgs::msg::Vector3::SharedPtr ang_vel_msg);
 
     // Publisher
-    rclcpp::Publisher<sensor_msgs::msg::Imu>::SheredPtr pub_imu_;
+    rclcpp::Publisher<sensor_msgs::msg::Imu>::SharedPtr pub_imu_;
 
     // Subsribers
     rclcpp::Subscription<geometry_msgs::msg::Vector3>::SharedPtr sub_lin_acc_;
     rclcpp::Subscription<geometry_msgs::msg::Vector3>::SharedPtr sub_ang_vel_;
-}
+
+    rclcpp::Time node_start_time_;
+    rclcpp::Time init_time_;
+};

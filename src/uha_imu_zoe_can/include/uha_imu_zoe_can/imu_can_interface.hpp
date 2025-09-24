@@ -13,6 +13,9 @@
 #include "diagnostic_msgs/msg/diagnostic_status.hpp"
 #include "diagnostic_msgs/msg/key_value.hpp"
 #include "std_msgs/msg/header.hpp"
+#include "std_msgs/msg/int8.hpp"
+#include "std_msgs/msg/int32.hpp"
+#include "std_msgs/msg/int16.hpp"
 #include "sensor_msgs/msg/imu.hpp"
 #include "can_msgs/msg/frame.hpp"
 

@@ -18,10 +18,14 @@ find_package(diagnostic_msgs REQUIRED)
 
 add_executable(imu_can_interface 
   src/imu_can_interface.cpp
-  src/imu_node.cpp
   src/ros_handler.cpp
   src/can_decoder.cpp
   src/xsens.c
+)
+
+add_executable(imu_node 
+  src/imu_node.cpp
+  src/imu_callbacks.cpp
 )
 
 ament_target_dependencies(imu_can_interface
@@ -31,11 +35,24 @@ ament_target_dependencies(imu_can_interface
   diagnostic_msgs
 )
 
+ament_target_dependencies(imu_node
+  rclcpp
+  can_msgs
+  sensor_msgs
+)
+
 target_include_directories(imu_can_interface PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include>)
 
+target_include_directories(imu_node PUBLIC
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+  $<INSTALL_INTERFACE:include>)
+
 install(TARGETS imu_can_interface
+  DESTINATION lib/${PROJECT_NAME})
+
+install(TARGETS imu_node
   DESTINATION lib/${PROJECT_NAME})
   
 # install the launch directory

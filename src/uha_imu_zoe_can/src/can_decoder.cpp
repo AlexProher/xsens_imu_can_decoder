@@ -48,7 +48,7 @@ void ImuCanInterface::can_rx_callback(const can_msgs::msg::Frame::SharedPtr canM
             error = xsens_error_unpack(&canMsgError, canData, (size_t)canMsg->dlc);
             // If the decoding is done correctly, the ROS message is completed and published
             if(error >= 0){
-                std_msgs::msg::Int8 error_msg;
+                auto error_msg = std_msgs::msg::Int8();
                 error_msg.data = canMsgError.dummy; 
                 pub_error_->publish(error_msg);
             }
@@ -61,7 +61,7 @@ void ImuCanInterface::can_rx_callback(const can_msgs::msg::Frame::SharedPtr canM
             error = xsens_warning_unpack(&canMsgWarn, canData, (size_t)canMsg->dlc);
             // If the decoding is done correctly, the ROS message is completed and published
             if(error >= 0){
-                std_msgs::msg::Int8 warn_msg;
+                auto warn_msg = std_msgs::msg::Int8();
                 warn_msg.data = canMsgWarn.warning_code;
                 pub_warn_->publish(warn_msg);
             }
@@ -90,7 +90,7 @@ void ImuCanInterface::can_rx_callback(const can_msgs::msg::Frame::SharedPtr canM
             error = xsens_group_counter_unpack(&canMsgGroupCounter, canData, (size_t)canMsg->dlc);
             // If the decoding is done correctly, the ROS message is completed and published
             if(error >= 0){
-                std_msgs::msg::Int16 groupcounter_msg;
+                auto groupcounter_msg = std_msgs::msg::Int16();
                 groupcounter_msg.data = canMsgGroupCounter.counter;
                 pub_groupcounter_->publish(groupcounter_msg);
             }
