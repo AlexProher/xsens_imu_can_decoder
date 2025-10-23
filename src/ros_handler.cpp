@@ -84,14 +84,35 @@ void ImuCanInterface::init_publishers()
     pub_can_tx_ = this->create_publisher<can_msgs::msg::Frame>("/imu/can_rx", 100);
   }
   if(decode_){
-    pub_lin_acc_ = this->create_publisher<geometry_msgs::msg::Vector3>("/imu/lin_acceleration", 100);
-    pub_ang_vel_ = this->create_publisher<geometry_msgs::msg::Vector3>("/imu/ang_velocity", 100);
-    pub_quaternion_ = this->create_publisher<geometry_msgs::msg::Quaternion>("/imu/orientation", 100);
     pub_error_ = this->create_publisher<std_msgs::msg::Int8>("/imu/error", 100);
     pub_warn_ = this->create_publisher<std_msgs::msg::Int8>("/imu/warning", 100);
     pub_simpletime_ = this->create_publisher<std_msgs::msg::Header>("/imu/simpletime", 100);
     pub_groupcounter_ = this->create_publisher<std_msgs::msg::Int16>("/imu/groupcounter", 100);
-
+    pub_statusword_ = this->create_publisher<uha_imu_zoe_can_msgs::msg::StatusWord>("/imu/statusword", 100);
+    pub_quaternion_ = this->create_publisher<geometry_msgs::msg::Quaternion>("/imu/orientation", 100);
+    pub_deltav_ = this->create_publisher<uha_imu_zoe_can_msgs::msg::DeltaV>("/imu/deltav", 100);
+    pub_rate_turn_ = this->create_publisher<geometry_msgs::msg::Vector3>("/imu/rate_turn", 100);
+    pub_deltaq_ = this->create_publisher<uha_imu_zoe_can_msgs::msg::DeltaQ>("/imu/deltaq", 100);
+    pub_lin_acc_ = this->create_publisher<geometry_msgs::msg::Vector3>("/imu/lin_acceleration", 100);
+    pub_hr_acc_ = this->create_publisher<geometry_msgs::msg::Vector3>("/imu/hr_acceleration", 100);
+    pub_free_acc_ = this->create_publisher<geometry_msgs::msg::Vector3>("/imu/free_acceleration", 100);
+    pub_rate_turn_hr_ = this->create_publisher<geometry_msgs::msg::Vector3>("/imu/rate_turnhr", 100);
+    pub_mag_field_ = this->create_publisher<geometry_msgs::msg::Vector3>("/imu/magnetic_field", 100);
+    pub_temperature_ = this->create_publisher<std_msgs::msg::Int16>("/imu/temperature", 100);
+    pub_pressure_ = this->create_publisher<std_msgs::msg::Int32>("/imu/pressure", 100);
+    pub_utc_ = this->create_publisher<uha_imu_zoe_can_msgs::msg::Utc>("/imu/utc", 100);
+    pub_euler_angles_ = this->create_publisher<uha_imu_zoe_can_msgs::msg::EulerAngles>("/imu/euler_angles", 100);
+    pub_lat_lon_ = this->create_publisher<uha_imu_zoe_can_msgs::msg::LatLon>("/imu/lat_lon", 100);
+    pub_alt_elipsoid_ = this->create_publisher<std_msgs::msg::Int32>("/imu/altitude_elipsoid", 100);
+    
+    pub_position_ecef_x_ = this->create_publisher<std_msgs::msg::Int32>("/imu/position_ecef_x", 100);
+    pub_position_ecef_y_ = this->create_publisher<std_msgs::msg::Int32>("/imu/position_ecef_y", 100);
+    pub_position_ecef_z_ = this->create_publisher<std_msgs::msg::Int32>("/imu/position_ecef_z", 100);
+    
+    pub_velocity_ = this->create_publisher<geometry_msgs::msg::Vector3>("/imu/velocity", 100);
+    
+    pub_gnss_receiver_status_ = this->create_publisher<uha_imu_zoe_can_msgs::msg::GnssReceiverStatus>("/imu/gnss_status", 100);
+    pub_gnss_receiver_dop_ = this->create_publisher<uha_imu_zoe_can_msgs::msg::GnssReceiverDop>("/imu/gnss_dop", 100);
   }
 }
 

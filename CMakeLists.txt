@@ -12,9 +12,8 @@ find_package(std_msgs REQUIRED)
 find_package(sensor_msgs REQUIRED)
 find_package(can_msgs REQUIRED)
 find_package(diagnostic_msgs REQUIRED)
-# uncomment the following section in order to fill in
-# further dependencies manually.
-# find_package(<dependency> REQUIRED)
+find_package(uha_imu_zoe_can_msgs REQUIRED)
+
 
 add_executable(imu_can_interface 
   src/imu_can_interface.cpp
@@ -33,12 +32,14 @@ ament_target_dependencies(imu_can_interface
   can_msgs
   sensor_msgs
   diagnostic_msgs
+  uha_imu_zoe_can_msgs
 )
 
 ament_target_dependencies(imu_node
   rclcpp
   can_msgs
   sensor_msgs
+  uha_imu_zoe_can_msgs
 )
 
 target_include_directories(imu_can_interface PUBLIC

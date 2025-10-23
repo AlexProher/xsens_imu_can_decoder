@@ -18,6 +18,14 @@
 #include "std_msgs/msg/int16.hpp"
 #include "sensor_msgs/msg/imu.hpp"
 #include "can_msgs/msg/frame.hpp"
+#include "uha_imu_zoe_can_msgs/msg/status_word.hpp"
+#include "uha_imu_zoe_can_msgs/msg/delta_v.hpp"
+#include "uha_imu_zoe_can_msgs/msg/delta_q.hpp"
+#include "uha_imu_zoe_can_msgs/msg/utc.hpp"
+#include "uha_imu_zoe_can_msgs/msg/euler_angles.hpp"
+#include "uha_imu_zoe_can_msgs/msg/lat_lon.hpp"
+#include "uha_imu_zoe_can_msgs/msg/gnss_receiver_status.hpp"
+#include "uha_imu_zoe_can_msgs/msg/gnss_receiver_dop.hpp"
 
 #include "xsens.h"
 
@@ -81,14 +89,39 @@ private:
     // Publishers
     rclcpp::Publisher<can_msgs::msg::Frame>::SharedPtr pub_can_tx_;
     
-    rclcpp::Publisher<geometry_msgs::msg::Vector3>::SharedPtr pub_lin_acc_;
-    rclcpp::Publisher<geometry_msgs::msg::Vector3>::SharedPtr pub_ang_vel_;
-    rclcpp::Publisher<geometry_msgs::msg::Quaternion>::SharedPtr pub_quaternion_;
     rclcpp::Publisher<std_msgs::msg::Int8>::SharedPtr pub_error_;
     rclcpp::Publisher<std_msgs::msg::Int8>::SharedPtr pub_warn_;
     rclcpp::Publisher<std_msgs::msg::Header>::SharedPtr pub_simpletime_;
     rclcpp::Publisher<std_msgs::msg::Int16>::SharedPtr pub_groupcounter_;
-
+    rclcpp::Publisher<uha_imu_zoe_can_msgs::msg::StatusWord>::SharedPtr pub_statusword_;
+    rclcpp::Publisher<geometry_msgs::msg::Quaternion>::SharedPtr pub_quaternion_;
+    rclcpp::Publisher<uha_imu_zoe_can_msgs::msg::DeltaV>::SharedPtr pub_deltav_;
+    rclcpp::Publisher<uha_imu_zoe_can_msgs::msg::DeltaQ>::SharedPtr pub_deltaq_;
+    
+    
+    rclcpp::Publisher<geometry_msgs::msg::Vector3>::SharedPtr pub_lin_acc_;
+    rclcpp::Publisher<geometry_msgs::msg::Vector3>::SharedPtr pub_hr_acc_;
+    rclcpp::Publisher<geometry_msgs::msg::Vector3>::SharedPtr pub_free_acc_;
+    
+    rclcpp::Publisher<geometry_msgs::msg::Vector3>::SharedPtr pub_rate_turn_;
+    rclcpp::Publisher<geometry_msgs::msg::Vector3>::SharedPtr pub_rate_turn_hr_;
+    
+    rclcpp::Publisher<geometry_msgs::msg::Vector3>::SharedPtr pub_mag_field_;
+    rclcpp::Publisher<std_msgs::msg::Int16>::SharedPtr pub_temperature_;
+    rclcpp::Publisher<std_msgs::msg::Int32>::SharedPtr pub_pressure_;
+    rclcpp::Publisher<uha_imu_zoe_can_msgs::msg::Utc>::SharedPtr pub_utc_;
+    rclcpp::Publisher<uha_imu_zoe_can_msgs::msg::EulerAngles>::SharedPtr pub_euler_angles_;
+    rclcpp::Publisher<uha_imu_zoe_can_msgs::msg::LatLon>::SharedPtr pub_lat_lon_;
+    rclcpp::Publisher<std_msgs::msg::Int32>::SharedPtr pub_alt_elipsoid_;
+    
+    rclcpp::Publisher<std_msgs::msg::Int32>::SharedPtr pub_position_ecef_x_;
+    rclcpp::Publisher<std_msgs::msg::Int32>::SharedPtr pub_position_ecef_y_;
+    rclcpp::Publisher<std_msgs::msg::Int32>::SharedPtr pub_position_ecef_z_;
+    
+    rclcpp::Publisher<geometry_msgs::msg::Vector3>::SharedPtr pub_velocity_;
+    
+    rclcpp::Publisher<uha_imu_zoe_can_msgs::msg::GnssReceiverStatus>::SharedPtr pub_gnss_receiver_status_;
+    rclcpp::Publisher<uha_imu_zoe_can_msgs::msg::GnssReceiverDop>::SharedPtr pub_gnss_receiver_dop_;
 
     // Subscribers
     rclcpp::Subscription<can_msgs::msg::Frame>::SharedPtr sub_can_rx_;
